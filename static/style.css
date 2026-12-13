@@ -67,15 +67,14 @@ header, nav, main, aside {
         grid-template-areas:
             "brand brand"
             "links links"
-            "main  games"
-            "site  site";
+            "main  games";
     }
 }
 
 @media (max-width: 48rem) {
     body {
         grid-template-columns: minmax(0, 1fr);
-        grid-template-areas: "brand" "links" "main" "games" "site";
+        grid-template-areas: "brand" "links" "main" "games";
     }
 
     .leftpanel, .rightpanel {
@@ -101,36 +100,99 @@ body {
 	background-image: url("/static/background.png");
 }
 
-nav.topmenu > ul {
-    background-color: black;
+.topmenu {
+    background: black;
+    color: var(--accent);
+}
+
+.topmenu > ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    list-style: none;
     margin: 0;
     padding: 0;
-    text-align: center;
 }
 
-/* Smaller screens */
-@media screen and (max-width: 1360px) {
-    /* Looks better */
-    nav.topmenu > ul {
-        padding-left: 2rem;
-        text-align: left;
-    }
+.topmenu > ul li {
+    display: flex;
+    align-items: center;
 }
 
-nav.topmenu li {
-    display: inline-block;
-    padding: .5rem 0;
+.topmenu > ul li:not(:first-child)::before {
+    content: "•";
+    color: #888;
+    padding-inline: 0.75rem;
 }
 
-nav.topmenu li:not(:first-child)::before {
-  content: "•";
-  color: #888;
-  padding: 0 1rem;
-}
-
-nav.topmenu a {
+.topmenu a.menu, .topmenu summary {
     color: var(--accent);
     font-weight: bold;
+}
+
+.topmenu a, .topmenu summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+.mobile-menu, .topmenu > ul .account { display: none; }
+
+@media (max-width: 62rem) {
+    .leftpanel, .topmenu > ul .wide,
+    .topmenu > ul li:not(:first-child)::before {
+        display: none;
+    }
+
+    .topmenu {
+        display: grid;
+        grid-template-columns: 3fr 1fr;
+        align-items: start;
+        font-size: 1rem;
+    }
+
+    .topmenu > ul {
+        display: grid;
+        grid-area: 1 / 1;
+        z-index: 1;
+        grid-template-columns: 1fr 1fr 1.3fr;
+    }
+
+    .topmenu > ul a, .topmenu summary {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .topmenu > ul .account { display: flex; }
+    .mobile-menu { display: block; grid-area: 1 / 1 / 2 / -1; }
+
+    .topmenu .mobile-menu summary {
+        width: 25%;
+        margin-left: auto;
+        cursor: pointer;
+        list-style: none;
+    }
+
+    .mobile-menu summary::-webkit-details-marker { display: none; }
+    .mobile-menu summary::before { content: "☰"; margin-right: 0.35em; }
+    .mobile-menu[open] summary::before { content: "×"; }
+
+    .menu-groups {
+
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+        padding: var(--gutter);
+        gap: 1rem;
+        background: #171410;
+        color: white;
+    }
+
+    .menu-groups ul {
+        padding: 0;
+        margin: 0;
+        list-style: none;
+    }
 }
 
 .mainpanel {
@@ -249,7 +311,7 @@ ul.panel {
     border-right: 1px solid #0002;
 }
 
-.leftpanel > h3,
+.leftpanel h3,
 .rightpanel > h3 {
     text-transform: uppercase;
 }

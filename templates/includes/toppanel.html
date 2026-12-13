@@ -4,13 +4,25 @@
 </header>
 <nav class="topmenu" aria-label="Quick links">
     <ul>
-        <li><a class="menu" href="/">Home</a></li>
-        <li><a class="menu" href="/screenshots/">Maps</a></li>
-        <li><a class="menu" href="/rules/">Rules</a></li>
-        <li><a class="menu" href="https://discord.gg/98krqGm" target="_blank" rel="noopener noreferrer">Discord</a></li>
-        <li><a class="menu" href="https://forum.longturn.net" target="_blank">Forum</a></li>
-        <li><a class="menu" href="/contact/">Contact</a></li>
-        <li><a class="menu" href="https://github.com/longturn" target="_blank" rel="noopener noreferrer">Github</a></li>
-        <li><a class="menu" href="https://longturn.readthedocs.io/en/latest/index.html" target="_blank" rel="noopener noreferrer">Docs</a></li>
+        <li><a class="menu" href="{% url 'hello' %}">Home</a></li>
+        <li><a class="menu" href="{% url 'game_list' %}">Games</a></li>
+        <li class="account">
+            {% if user.is_authenticated %}
+                <a class="menu" href="{% url 'myprofile' %}">My profile</a>
+            {% else %}
+                <a class="menu" href="{% url 'login' %}">Log in</a>
+            {% endif %}
+        </li>
+        <li class="wide"><a class="menu" href="{% url 'screenshots' %}">Maps</a></li>
+        <li class="wide"><a class="menu" href="{% url 'rules' %}">Rules</a></li>
+        <li class="wide"><a class="menu" href="https://discord.gg/98krqGm" target="_blank" rel="noopener noreferrer">Discord</a></li>
+        <li class="wide"><a class="menu" href="https://forum.longturn.net" target="_blank" rel="noopener noreferrer">Forum</a></li>
+        <li class="wide"><a class="menu" href="{% url 'contact' %}">Contact</a></li>
+        <li class="wide"><a class="menu" href="https://github.com/longturn" target="_blank" rel="noopener noreferrer">Github</a></li>
+        <li class="wide"><a class="menu" href="https://longturn.readthedocs.io/en/latest/index.html" target="_blank" rel="noopener noreferrer">Docs</a></li>
     </ul>
+    <details class="mobile-menu">
+        <summary>Menu</summary>
+        <div class="menu-groups">{% include 'includes/leftpanel.html' %}</div>
+    </details>
 </nav>
