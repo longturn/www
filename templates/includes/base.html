@@ -11,7 +11,7 @@
 <a class="skip-link" href="#content">Skip to content</a>
 {% include 'includes/toppanel.html' %}
 <nav class="leftpanel" aria-label="Site">{% include 'includes/leftpanel.html' %}</nav>
-<main id="content" class="mainpanel">{% block content %}{% endblock %}</main>
+<main id="content" class="mainpanel" tabindex="-1">{% block content %}{% endblock %}</main>
 <aside class="rightpanel">
 {% include 'includes/rightpanel.html' %}
 
