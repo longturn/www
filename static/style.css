@@ -179,7 +179,6 @@ body {
     .mobile-menu[open] summary::before { content: "×"; }
 
     .menu-groups {
-
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
         padding: var(--gutter);
@@ -337,7 +336,7 @@ h2 {
 }
 
 p {
-    line-height: 1.4;
+    line-height: 1.5;
 }
 
 .frame-box {
@@ -369,7 +368,7 @@ p {
     margin-bottom: 0.25rem;
 }
 
-div.game-title {
+.game-title {
     align-items: baseline;
     display: flex;
     flex-wrap: wrap;
@@ -396,6 +395,8 @@ div.game-title {
 
 .join-label summary {
     cursor: pointer;
+    box-sizing: border-box;
+    min-height: 44px;
     padding: 0.6rem;
     border-radius: 0.4rem;
     background: #fff8;
@@ -470,7 +471,6 @@ textarea {
 	background-color: var(--row);
 	border: 1px solid var(--field-border);
 }
-textarea:focus { outline: 1px solid green; }
 
 input {
     background-color: #E6DCB4;
@@ -478,7 +478,6 @@ input {
     font-size: inherit;
     padding: 0.25rem;
 }
-input:focus { outline: 1px solid green; }
 
 /* Used for big "join here" buttons */
 p.button {
@@ -488,7 +487,10 @@ p.button {
 /* "Join here" */
 a.button {
     background-color: white;
-    border: 1px gray;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid gray;
     border-radius: 0.5rem;
     padding: 0.5rem 1rem;
     text-decoration: none;
@@ -514,7 +516,7 @@ a.button.discord {
     width: 12rem;
 }
 
-a.button:hover {
+a.button.discord:hover {
     /* Official Discord color */
     background-color: #99AAB5;
 }
@@ -680,4 +682,23 @@ input:not([type="submit"]):not([type="checkbox"]):not([type="radio"]), textarea 
 .chart {
     margin: 1rem 0;
     width: 100%;
+}
+
+:focus-visible {
+    outline: 3px solid #143f75;
+    outline-offset: 2px;
+}
+
+.topmenu :focus-visible, header :focus-visible {
+    outline: 3px solid white;
+    outline-offset: -3px;
+}
+
+.table-scroll a:focus-visible {
+    outline-offset: 0;
+}
+
+@media (max-width: 48rem) {
+    h1 { font-size: 1.65em; }
+    h2 { font-size: 1.35em; }
 }

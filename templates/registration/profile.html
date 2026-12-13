@@ -11,7 +11,9 @@
 	{% if joineds %}
 	<h2>games</h2>
 	<div class="table-scroll" role="region" aria-label="Games" tabindex="0">
-<table class="longturn" width=100%>
+	<table class="longturn" width=100%>
+	<thead>
+	<tr>
         <th></th>
 	<th>game</th>
 	<th>ruler of</th>
@@ -20,24 +22,26 @@
 	<th width=50>rank</th>
 	<th width=100>started</th>
 	<th width=100>ended</th>
+	</tr>
+	</thead>
 	{% for j in joineds %}
 	<tr class="{% cycle row0 row1 %}">
-        <td>{% if j.is_winner %}<img width="16" height="16" src="{{ STATIC_URL }}/trophy.png" alt="A cup" title="Winner">{% endif %}</td>
+        <td>{% if j.is_winner %}<img width="16" height="16" alt="{{ STATIC_URL|yesno:'yes,no' }}" src="{{ STATIC_URL }}/trophy.png" alt="A cup" title="Winner">{% endif %}</td>
 	<td><a href="{% url 'game' j.game.name %}">{{ j.game.name }}</a></td>
 	{% if j.nation %}
-	<td><img class="flag" src="{{ j.nation|flag_url }}"> The {{ j.nation }}</td>
+	<td><img class="flag" alt="" src="{{ j.nation|flag_url }}"> The {{ j.nation }}</td>
 	{% else %}
-	<td><img class="flag" src="{{ 'random'|flag_url }}"> forgotten</td>
+	<td><img class="flag" alt="" src="{{ 'random'|flag_url }}"> forgotten</td>
 	{% endif %}
-	<td><div class="form-actions"><img width="16" height="16" src="{{ STATIC_URL }}/{{ j.confirmed | yesno:"good,bad" }}.png"></div></td>
-	<td><center><img width="16" height="16" src="{{ STATIC_URL }}/{{ j.is_idler | yesno:"good,bad" }}.png"></center></td>
-	<td><center><img width=16 height=16 {% if j.game.ranking %}src="{{ STATIC_URL }}/good.png"{% else %}src="{{ STATIC_URL }}/bad.png"{% endif %}></center></td>
+	<td><img width="16" height="16" alt="{{ STATIC_URL|yesno:'yes,no' }}" src="{{ STATIC_URL }}/{{ j.confirmed | yesno:"good,bad" }}.png"></td>
+	<td><img width="16" height="16" alt="{{ STATIC_URL|yesno:'yes,no' }}" src="{{ STATIC_URL }}/{{ j.is_idler | yesno:"good,bad" }}.png"></td>
+	<td><img width=16 height=16 alt="{{ j.game.ranking|yesno:'yes,no' }}" {% if j.game.ranking %}src="{{ STATIC_URL }}/good.png"{% else %}src="{{ STATIC_URL }}/bad.png"{% endif %}></td>
 	<td>{{ j.game.date_started|date:"d.m.Y" }}</td>
 	<td>{{ j.game.date_ended|date:"d.m.Y" }}</td>
 	</tr>
 	{% endfor %}
 	</table>
-</div>
+	</div>
     {% endif %}
 
 	<p>
@@ -58,9 +62,9 @@
 	<legend>contact</legend>
 	<form action="" method="post">{% csrf_token %}
 	{{ form.as_p }}
-	<center>
+	<div class="form-actions">
 	<input class="button" type="submit" value="send">
-	</center>
+	</div>
 	</form>
 	</fieldset>
 	{% else %}
