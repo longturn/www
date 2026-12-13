@@ -200,12 +200,6 @@ body {
     background: #00000009;
 }
 
-.rightpanel iframe {
-    display: block;
-    margin: 2rem auto 1rem;
-    border: 0;
-}
-
 ul.games {
     list-style: none;
     margin: 1.2rem 0;
