@@ -208,7 +208,7 @@
             <td>{{ p.is_idler | yesno:"yes," }}</td>
         {% endif %}
         {% if game.has_ended and game.winners.count > 0 %}
-            <td><img width="16" height="16" alt="{{ STATIC_URL|yesno:'yes,no' }}" src="{{ STATIC_URL }}/{{ p.is_winner | yesno:"good,bad" }}.png"></td>
+            <td><img width="16" height="16" alt="{{ p.is_winner|yesno:'yes,no' }}" src="{{ STATIC_URL }}/{{ p.is_winner | yesno:"good,bad" }}.png"></td>
         {% endif %}
 </tr>
 {% endfor %}
