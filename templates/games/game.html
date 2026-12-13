@@ -14,7 +14,7 @@
             {% if game.date_ended != None %}
                 Team game played in {{ game.date_ended|date:"Y" }}
             {% elif startin >= 0 %}
-                Team game starting in {{ startin }} days
+                Team game starting in {{ startin }} day{{ startin|pluralize }}
             {% elif game.date_started == None %}
                 Planned team game
             {% else %}
@@ -28,7 +28,7 @@
             {% if game.date_ended != None %}
                 Experimental game played in {{ game.date_ended|date:"Y" }}
             {% elif startin >= 0 %}
-                Experimental game starting in {{ startin }} days
+                Experimental game starting in {{ startin }} day{{ startin|pluralize }}
             {% elif game.date_started == None %}
                 Planned experimental game
             {% else %}
@@ -42,7 +42,7 @@
             {% if game.date_ended != None %}
                 Game played in {{ game.date_ended|date:"Y" }}
             {% elif startin >= 0 %}
-                Game starting in {{ startin }} days
+                Game starting in {{ startin }} day{{ startin|pluralize }}
             {% elif game.date_started == None %}
                 Planned game
             {% else %}
@@ -129,7 +129,7 @@
 <tr>
 	{% if startin >= 0 %}
 		<td align=right>Start in:</td>
-		<td><b>{{ startin }} days</b></td>
+		<td><b>{{ startin }} day{{ startin|pluralize }}</b></td>
 	{% else %}
 		<td align=right>Started:</td>
 		{% if game.date_started != None %}
