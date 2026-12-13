@@ -394,75 +394,54 @@ div.game-title {
     }
 }
 
-.join-label {
-    border: 1px solid transparent;
-    padding: 5px;
-    position: relative;
-    user-select: none;
+.join-label summary {
+    cursor: pointer;
+    padding: 0.6rem;
+    border-radius: 0.4rem;
+    background: #fff8;
 }
 
-.join-label > a,
-.join-label > a:hover,
-.join-label > a:visited {
-    color: black;
-    text-decoration: none;
-}
-
-.join-label:hover {
-    background-color: white;
-    border: 1px solid gray;
-}
-
-.join-label:focus-within {
-    background-image: linear-gradient(#ccc 0%, #eee 100%);
-    border: 1px solid gray;
-}
-
-.join-label > ul {
-    font-family: sans-serif;
-    font-size: smaller;
-    line-height: 200%;
+.join-label ul {
     list-style: none;
-    margin: 0;
-    max-height: 0;
-    min-width: 100%;
-    overflow: hidden;
     padding: 0;
-    position: absolute;
-    right: -1px;
-    top: 100%;
+    margin: 0;
 }
 
-.join-label:focus-within > ul {
-    max-height: unset;
-    background-color: white;
-    border: 1px solid black;
-    box-shadow: 0 5px 5px #0005;
-}
-
-.join-label li {
-    padding: 0.5rem;
-    padding-bottom: 0;
-}
-
-.join-label li:last-child {
-    padding-bottom: 0.5rem;
-}
-
-.join-label form {
+.join-label a, .form-actions {
     display: flex;
-    flex-flow: row;
+    align-items: center;
+    min-height: 44px;
 }
 
-.join-label input {
-    flex-grow: 1;
-    margin-left: 0.25rem;
+.form-actions {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.participation-forms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+}
+
+#participation {
+    margin-top: 1rem;
+    scroll-margin-top: 1rem;
+}
+
+#participation fieldset {
+    width: auto;
+    margin: 0 0 1rem;
 }
 
 fieldset {
 	background-color: rgba(170, 153, 102, .2);
 	border: 1px solid var(--field-border);
-	width: 20em
+    min-width: 0;
+    box-sizing: border-box;
+    max-width: 100%;
+    width: 20em;
 }
 
 legend {
@@ -646,4 +625,29 @@ kbd {
         align-items: center;
         min-height: 44px;
     }
+}
+
+input, select, textarea, a.button {
+    box-sizing: border-box;
+    font: inherit;
+    max-width: 100%;
+    min-height: 44px;
+}
+
+input[type="submit"] {
+    cursor: pointer;
+    white-space: normal;
+    padding-inline: 0.75rem;
+}
+
+input:not([type="submit"]):not([type="checkbox"]):not([type="radio"]), textarea {
+    display: block;
+    width: 100%;
+    margin-top: 0.25rem;
+}
+
+.helptext {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.9em;
 }

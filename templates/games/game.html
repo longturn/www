@@ -52,41 +52,33 @@
     {% endif %}
 </p>
 {% if hasjoined or user.is_staff %}
-    <div class="join-label">
-        {% if hasjoined %}
-            <a href="#">
-                <img class="flag" src="{{ STATIC_URL }}/flags/{{ flag }}.png"/>
+    <details class="join-label">
+        <summary>
+            {% if hasjoined %}
+                <img class="flag" src="{{ STATIC_URL }}/flags/{{ flag }}.png" alt="">
                 Joined as the {{ nation }}
-            </a>
-        {% else %}
-            <a href="#">
+            {% else %}
                 Administration
-            </a>
-        {% endif %}
+            {% endif %}
+        </summary>
         <ul>
-            {% if game.has_ended and not user.is_staff %}
-                <li>Game ended
-            {% elif hasjoined and game.open and not game.has_started %}
-                <li>
-                    <form action="" method="post">{% csrf_token %}
-                        {{ form.nation.label_tag }}
-                        {{ form.nation }}
-                        <input class="button" type="submit" name="signin" value="Modify">
-                    </form>
-                <li>
-                    <form action="" method="post">{% csrf_token %}
-                        <input id="id_nation" name="nation" type="hidden" value="{{ nation }}">
-                        <input class="button" type="submit" name="signout" value="Sign out">
-                    </form>
-            {% elif not user.is_staff %}
-                <li>Actions at the bottom of the page
+            {% if game.has_ended %}
+                <li>Game ended</li>
+            {% elif hasjoined %}
+                <li><a href="#participation">Participation and delegation</a></li>
             {% endif %}
             {% if user.is_staff %}
-                <li><a href="{{ game.admin_url }}">Edit game</a>
-                <li><a href="{{ game.joined_url }}">Edit players</a>
+                <li><a href="{{ game.admin_url }}">Edit game</a></li>
+                <li><a href="{{ game.joined_url }}">Edit players</a></li>
             {% endif %}
         </ul>
-    </div>
+    </details>
+{% elif not old and not game.has_ended and game.open %}
+    {% if user.is_authenticated %}
+        <a class="button" href="#participation">Sign up</a>
+    {% else %}
+        <a class="button" href="{% url 'login' %}?next={% url 'game' game.name %}">Log in to sign up</a>
+    {% endif %}
 {% endif %}
 </div>
 
@@ -225,28 +217,20 @@
 <a href="./players.serv">Get players setup file for the server</a>
 
 {% if not game.has_ended %}
+<div id="participation" tabindex="-1">
   {% if user.is_authenticated and hasjoined and game.open%}
-    <table><tr>
     {% if not game.has_started %}
-      <td valign="top">
-      <fieldset style="width: 420">
+    <div class="participation-forms">
+      <fieldset>
       <legend>sign up</legend>
       <form action="" method="post">{% csrf_token %}
-        <table>
-          {{ form.as_table }}
-        </table>
-        <center>
-        <input class="button" type="submit" name="signin" value="modify">
-        <input class="button" type="submit" name="signout" value="sign out">
-        </center>
+        {{ form.as_p }}
+        <div class="form-actions"><input class="button" type="submit" name="signin" value="modify">
+        <input class="button" type="submit" name="signout" value="sign out"></div>
       </form>
       </fieldset>
-      </td>
-    {% endif %}
-    {% if not game.has_started %}
-      <td valign="top">
       {% if startin >= 0 %}
-        <fieldset style="width: 220">
+        <fieldset>
         <legend>confirm</legend>
         {% if startin > game.confirm_period %}
           You will be able to confirm your participation no sooner than
@@ -261,27 +245,24 @@
           {% else %}
             <form action="" method="post">{% csrf_token %}
             Yes, I want to participate in {{ game }} and will not become an idler.
-            <center>
-            <input class="button" type="submit" name="confirm" value="confirm">
-            </center>
+            <div class="form-actions"><input class="button" type="submit" name="confirm" value="confirm"></div>
             </form>
           {% endif %}
         {% endif %}
         </fieldset>
       {% endif %}
-      </td>
+    </div>
     {% endif %}
-    </tr></table>
   {% else %}
     {% if not game.open %}
       | signups for this game are closed.
     {% else %}
       {% if user.is_authenticated %}
-        <fieldset style="width: 420">
+        <fieldset>
         <legend>sign up</legend>
         <form action="" method="post">{% csrf_token %}
-          <table> {{ form.as_table }} </table>
-          <center> <input class="button" type="submit" name="signin" value="sign in"> </center>
+          {{ form.as_p }}
+          <div class="form-actions"><input class="button" type="submit" name="signin" value="sign in"></div>
         </form>
         </fieldset>
       {% else %}
@@ -290,25 +271,20 @@
     {% endif %}
   {% endif %}
 {% if user.is_authenticated and hasjoined %}
-<table><tr><td valign="top">
-<fieldset style="width: 420">
+<fieldset>
 <legend>delegate</legend>
 <form action="" method="post">{% csrf_token %}
-        <table>
-		{{ delegateform.as_table }}
-	</table>
-	<center>
-	<input class="button" type="submit" name="delegate" value="delegate">
-	<input class="button" type="submit" name="nodelegate" value="end delegation">
-	</center>
+        {{ delegateform.as_p }}
+	<div class="form-actions"><input class="button" type="submit" name="delegate" value="delegate">
+	<input class="button" type="submit" name="nodelegate" value="end delegation"></div>
 </form>
 </fieldset>
-</td></tr></table>
 {% elif user.is_authenticated %}
 you didn't sign up for this game (or didn't confirm)
 {% else %}
 log in to delegate
 {% endif %}
+</div>
 {% endif %}
 
 {% if serv %}
