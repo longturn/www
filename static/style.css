@@ -663,3 +663,21 @@ input:not([type="submit"]):not([type="checkbox"]):not([type="radio"]), textarea 
     color: #761b0d;
     font-weight: bold;
 }
+
+.calculator fieldset {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: 0.75rem;
+    margin: 0 0 1rem;
+    width: 100%;
+}
+
+.calculator label {
+    min-width: 0;
+    font-weight: bold;
+}
+
+.chart {
+    margin: 1rem 0;
+    width: 100%;
+}
