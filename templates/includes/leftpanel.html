@@ -1,3 +1,4 @@
+<div>
 <h3>Longturn</h3>
 <ul class="panel">
     <li><a class="menu" href="{% url 'hello' %}">Home</a></li>
@@ -8,25 +9,33 @@
     <li><a class="menu" href="{% url 'screenshots' %}">Screenshots</a></li>
     <li><a class="menu" href="{% url 'contact' %}">Contact</a></li>
 </ul>
+</div>
+<div>
 <h3>Community</h3>
 <ul class="panel">
-    <li><a class="menu" href="https://forum.longturn.net" target="_blank">Forum</a></li>
+    <li><a class="menu" href="https://forum.longturn.net" target="_blank" rel="noopener noreferrer">Forum</a></li>
     <li><a class="menu" href="https://discord.gg/98krqGm" target="_blank" rel="noopener noreferrer">Discord</a></li>
     <li><a class="menu" href="https://longturn21.blogspot.com" target="_blank" rel="noopener noreferrer">Blog</a></li>
     <li><a class="menu" href="{% url 'players' %}">Players</a></li>
 </ul>
+</div>
+<div>
 <h3>Technical</h3>
 <ul class="panel">
     <li><a class="menu" href="{% url 'warcalc' %}">Combat Calculator</a></li>
     <li><a class="menu" href="{% url 'nations' %}">Nations</a></li>
     <li><a class="menu" href="https://github.com/longturn" target="_blank" rel="noopener noreferrer">Github</a></li>
 </ul>
+</div>
+<div>
 <h3>Historical</h3>
 <ul class="panel">
     <li><a class="menu" href="{% url 'ranking' %}">Ranking</a></li>
     <li><a class="menu" href="{% url 'lw_rules' %}">Ladder Wars</a></li>
     <li><a class="menu" href="{% url 'tech_comps' %}">Machines</a></li>
 </ul>
+</div>
+<div>
 <h3>Account</h3>
 <ul class="panel">
     {% if user.is_authenticated %}
@@ -40,3 +49,4 @@
         <li><a class="menu" href="{% url 'admin:index' %}">Admin site</a></li>
     {% endif %}
 </ul>
+</div>
