@@ -1,3 +1,14 @@
+:root {
+    --accent: #ec9b44;
+    --link: #224400;
+    --table: #ccbb88;
+    --table-heading: #998855;
+    --row: #bbaa77;
+    --row-alt: #aa9966;
+    --field-border: #443300;
+    --gutter: 1rem;
+}
+
 /* Layout */
 body {
     display: grid;
@@ -44,7 +55,7 @@ div.leftpanel {
 
 div.mainpanel {
     grid-column: 3 / 4;
-    padding: 1rem;
+    padding: var(--gutter);
 }
 
 div.rightpanel {
@@ -55,7 +66,7 @@ div.rightpanel {
 /* Styling */
 header {
     background-color: #0006;
-    color: #ec9b44;
+    color: var(--accent);
     font-size: larger;
     font-family: sans-serif;
     font-weight: bold;
@@ -94,7 +105,7 @@ nav.topmenu li:not(:first-child)::before {
 }
 
 nav.topmenu a {
-    color: #ec9b44;
+    color: var(--accent);
     font-weight: bold;
 }
 
@@ -145,45 +156,45 @@ th {
 
 table.longturn {
 	padding: 0.0em 0ex 0.0em 0ex;
-	background-color: #CCBB88;
+	background-color: var(--table);
 	color: black;
 }
 
 table.longturn th {
 	text-align: left;
-	background-color: #998855;
+	background-color: var(--table-heading);
 	color: black;
 }
 
 table.longturn td {
-	background-color: #BBAA77;
+	background-color: var(--row);
 }
 
 tr.row0 td {
-	background-color: #BBAA77;
+	background-color: var(--row);
 	color: black;
 }
 
 tr.row1 td {
-	background-color: #AA9966;
+	background-color: var(--row-alt);
 	color: black;
 }
 
 
 table.comps {
 	padding: 0.0em 0ex 0.0em 0ex;
-	background-color: #998855;
+	background-color: var(--table-heading);
 	color: black;
 }
 
 table.comps th {
 	text-align: left;
-	background-color: #AA9966;
+	background-color: var(--row-alt);
 	color: black;
 }
 
 table.comps td {
-	background-color: #BBAA77;
+	background-color: var(--row);
 }
 
 td.cat {
@@ -230,7 +241,7 @@ h1 {
 }
 
 h2 {
-    border-bottom: 2px solid #ba7;
+    border-bottom: 2px solid var(--row);
 }
 
 p {
@@ -344,18 +355,18 @@ div.game-title > p {
 
 fieldset {
 	background-color: rgba(170, 153, 102, .2);
-	border: 1px solid #443300;
+	border: 1px solid var(--field-border);
 	width: 20em
 }
 
 legend {
 	background-color: rgba(170, 153, 102, .2);
-	border: 1px solid #443300;
+	border: 1px solid var(--field-border);
 	padding: 2px 6px
 }
 
 hr {
-	border: 1px solid #BBAA77;
+	border: 1px solid var(--row);
 }
 
 .codebox {
@@ -366,19 +377,19 @@ hr {
 
 
 select {
-	background-color: #BBAA77;
-	border: 1px solid #443300;
+	background-color: var(--row);
+	border: 1px solid var(--field-border);
 }
 
 textarea {
-	background-color: #BBAA77;
-	border: 1px solid #443300;
+	background-color: var(--row);
+	border: 1px solid var(--field-border);
 }
 textarea:focus { outline: 1px solid green; }
 
 input {
     background-color: #E6DCB4;
-	border: 1px solid #443300;
+	border: 1px solid var(--field-border);
     font-size: inherit;
     padding: 0.25rem;
 }
@@ -424,9 +435,9 @@ a.button:hover {
 }
 
 input.button {
-	background-color: #AA9966;
+	background-color: var(--row-alt);
 }
-input.button:hover { background-color: #BBAA77; }
+input.button:hover { background-color: var(--row); }
 
 img {
     max-width: 100%;
@@ -451,8 +462,8 @@ ul.image-list img {
 
 a { text-decoration: underline; }
 a.menu { text-decoration: none; }
-a:link { color: #224400; }
-a:visited { color: #224400; }
+a:link { color: var(--link); }
+a:visited { color: var(--link); }
 a:active { color: black; }
 a:hover {
 	text-decoration: underline;
