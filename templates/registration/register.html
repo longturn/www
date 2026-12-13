@@ -6,15 +6,13 @@
 {% if user.is_authenticated %}
 You already have an account: <b>{{ user.username }}</b>.
 {% else %}
-<fieldset style="width: 600">
+<fieldset class="account-form">
 <legend>register</legend>
 <form action="" method="post">{% csrf_token %}
-	<table>
-	{{ form.as_table }}
-	</table>
-	<center>
+	{{ form.as_p }}
+	<div class="form-actions">
 	<input class="button" type="submit" value="Register">
-	</center>
+	</div>
 </form>
 </fieldset>
 {% endif %}
