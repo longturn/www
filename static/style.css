@@ -545,17 +545,17 @@ img.logo { display: block; }
 }
 
 ul.image-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 0.75rem;
     list-style: none;
     padding: 0;
 }
 
-ul.image-list > li {
-    display: inline;
-    list-style: none;
-}
-
-ul.image-list img {
-    max-width: 32%;
+.image-list img, .chart img {
+    display: block;
+    height: auto;
+    margin-inline: auto;
 }
 
 a { text-decoration: underline; }
