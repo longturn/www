@@ -542,8 +542,8 @@ img.logo { display: block; }
         font-size: 1rem;
     }
 
-    header a { max-width: 100%; }
-    img.logo { width: min(15rem, 100%); }
+    header a { width: min(15rem, 100%); }
+    img.logo { width: 100%; }
 }
 
 ul.image-list {
@@ -598,7 +598,7 @@ kbd {
         padding-block: 0.25rem;
     }
 
-    ul.games a {
+    .rightpanel ul.games > li > a {
         display: inline-flex;
         align-items: center;
         min-height: 44px;
