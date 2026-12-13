@@ -8,30 +8,23 @@ Have a look at <a href="http://freeciv.wikia.com/wiki/Combat">combat of
 Freeciv</a> and <a href="http://freeciv.wikia.com/wiki/Math">math of
 Freeciv</a> before using this calculator.
 </p>
-<center>
-<form action="" method="post">{% csrf_token %}
-{{ form.non_field_errors }}
-<table class="longturn">
-<th>
-<th>strength</th>
-<th>hitpoints</th>
-<th>firepower</th>
-<tr>
-	<th>Attacker</th>
-        <td>{{ form.astr }}</td>
-        <td>{{ form.ahp }}</td>
-        <td>{{ form.afp }}</td>
-</tr>
-<tr>
-	<th>Defender</th>
-        <td>{{ form.dstr }}</td>
-        <td>{{ form.dhp }}</td>
-        <td>{{ form.dfp }}</td>
-</tr>
-</table>
-<p><input class="button" type="submit" value="calculate" /></p>
+<form class="calculator" action="" method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <fieldset>
+        <legend>Attacker</legend>
+        <label>Strength {{ form.astr }}{{ form.astr.errors }}</label>
+        <label>Hitpoints {{ form.ahp }}{{ form.ahp.errors }}</label>
+        <label>Firepower {{ form.afp }}{{ form.afp.errors }}</label>
+    </fieldset>
+    <fieldset>
+        <legend>Defender</legend>
+        <label>Strength {{ form.dstr }}{{ form.dstr.errors }}</label>
+        <label>Hitpoints {{ form.dhp }}{{ form.dhp.errors }}</label>
+        <label>Firepower {{ form.dfp }}{{ form.dfp.errors }}</label>
+    </fieldset>
+    <div class="form-actions"><input class="button" type="submit" value="calculate"></div>
 </form>
-</center>
 
 
 {% if tab %}
@@ -43,14 +36,16 @@ The attack will succeed with <b>{{ prob }}</b>% chance.
 This table describes how many attackers are needed to kill one defender.
 It is assumed that the defender will not get promoted.
 </p>
-<center>
+<div class="table-scroll" role="region" aria-label="Results" tabindex="0">
 <table class="longturn">
+<tr>
 <th width=30></th>
 <th width=100>att prob</th>
 <th width=100>att hp</th>
 <th width=100>def prob</th>
 <th width=100>def hp</th>
 <th width=100>def delta</th>
+</tr>
 {% for r in tab %}
 <tr>
 <th>T{{ forloop.counter }}</th>
@@ -62,7 +57,7 @@ It is assumed that the defender will not get promoted.
 </tr>
 {% endfor %}
 </table>
-</center>
+</div>
 <br>
 att prob - successful attack probability<br>
 att hp - expected attacker hitpoints left, after the attack<br>
@@ -74,9 +69,9 @@ def delta - expected hitpoints lost to the defender<br>
 This plot shows how many hitpoints the defender will have after the
 attack. This is only useful for defenders much stronger than attackers.
 </p>
-<fieldset style="width: 670">
+<fieldset class="chart">
 <legend>hp left</legend>
-<img src="{{ MEDIA_URL }}/plots/warcalc/{{ plot }}">
+<img src="{{ MEDIA_URL }}/plots/warcalc/{{ plot }}" alt="Remaining hitpoints">
 </fieldset>
 {% endif %}
 {% endif %}
