@@ -198,17 +198,17 @@
 	{% if game.mode == 'team game' %}
 	<td>{{ p.team }}</td>
 	{% endif %}
-	<td><div><img class="flag" src="{{ STATIC_URL }}/flags/{{ p.flag }}.png"> <span>{{ p.nation }}</span></div></td>
+	<td><div><img class="flag" alt="" src="{{ STATIC_URL }}/flags/{{ p.flag }}.png"> <span>{{ p.nation }}</span></div></td>
         {% if not game.has_ended %}
             <td>{{ p.date_joined|date:"d.m.Y" }}</td>
             <td>{% if p.delegation %}<a href="{% url 'profile' p.delegation %}">{{ p.delegation }}</a>{% else %}-{% endif %}</td>
-            <td><center><img width=16 height=16 {% if p.confirmed %}src="{{ STATIC_URL }}/good.png"{% else %}src="{{ STATIC_URL }}/bad.png"{% endif %}></center></td>
+            <td><img width=16 height=16 alt="{{ p.confirmed|yesno:'yes,no' }}" {% if p.confirmed %}src="{{ STATIC_URL }}/good.png"{% else %}src="{{ STATIC_URL }}/bad.png"{% endif %}></td>
         {% endif %}
         {% if game.has_started %}
             <td>{{ p.is_idler | yesno:"yes," }}</td>
         {% endif %}
         {% if game.has_ended and game.winners.count > 0 %}
-            <td><center><img width="16" height="16" src="{{ STATIC_URL }}/{{ p.is_winner | yesno:"good,bad" }}.png"></center></td>
+            <td><img width="16" height="16" alt="{{ STATIC_URL|yesno:'yes,no' }}" src="{{ STATIC_URL }}/{{ p.is_winner | yesno:"good,bad" }}.png"></td>
         {% endif %}
 </tr>
 {% endfor %}
@@ -314,8 +314,8 @@ log in to delegate
 <tr class="{% cycle row0 row1 %}">
 	<td>{{ forloop.counter }}</td>
 	<td>{{ p.user.username }}</td>
-	<td><center><img width=16 height=16 {% if p.is_winner %}src="{{ STATIC_URL }}/good.png"{% else %}src="{{ STATIC_URL }}/bad.png"{% endif %}></center></td>
-	<td><center><img width=16 height=16 {% if p.is_idler %}src="{{ STATIC_URL }}/good.png"{% else %}src="{{ STATIC_URL }}/bad.png"{% endif %}></center></td>
+	<td><img width=16 height=16 alt="{{ p.is_winner|yesno:'yes,no' }}" {% if p.is_winner %}src="{{ STATIC_URL }}/good.png"{% else %}src="{{ STATIC_URL }}/bad.png"{% endif %}></td>
+	<td><img width=16 height=16 alt="{{ p.is_idler|yesno:'yes,no' }}" {% if p.is_idler %}src="{{ STATIC_URL }}/good.png"{% else %}src="{{ STATIC_URL }}/bad.png"{% endif %}></td>
 </tr>
 {% endfor %}
 </table>

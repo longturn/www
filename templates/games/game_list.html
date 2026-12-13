@@ -26,7 +26,7 @@ Dates of older games might be inaccurate, as they were recovered from filesystem
 <td>{{ g.mode }}</td>
 <td>{{ g.version }}</td>
 <td>{{ g.admin }}</td>
-<td><center><img width=16 height=16 {% if g.ranking %}src="{{ STATIC_URL }}/good.png"{% else %}src="{{ STATIC_URL }}/bad.png"{% endif %}></center></td>
+<td><img width=16 height=16 alt="{{ g.ranking|yesno:'yes,no' }}" {% if g.ranking %}src="{{ STATIC_URL }}/good.png"{% else %}src="{{ STATIC_URL }}/bad.png"{% endif %}></td>
 <td>{{ g.turn }}</td>
 <td>{{ g.date_created|date:"d.m.Y" }}</td>
 <td>{{ g.date_started|date:"d.m.Y" }}</td>
