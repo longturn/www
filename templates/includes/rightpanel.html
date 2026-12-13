@@ -16,6 +16,7 @@
             {% else %}
                 <a href="{% url 'game' g.name %}">Join now!</a>
             {% endif %}
+            </li>
         {% endif %}
     {% endfor %}
     <li><a class="menu" href="{% url 'game_list' %}">All games</a></li>
