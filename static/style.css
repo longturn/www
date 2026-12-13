@@ -47,18 +47,18 @@ nav.topmenu {
     }
 }
 
-div.leftpanel {
+.leftpanel {
     grid-column: 2 / 3;
     grid-row: 3;
     padding: 10px;
 }
 
-div.mainpanel {
+.mainpanel {
     grid-column: 3 / 4;
     padding: var(--gutter);
 }
 
-div.rightpanel {
+.rightpanel {
     grid-column: 4 / 5;
     padding: 10px;
 }
@@ -109,7 +109,7 @@ nav.topmenu a {
     font-weight: bold;
 }
 
-div.mainpanel {
+.mainpanel {
     border-left: 1px solid #0002;
     border-right: 1px solid #0002;
     background: #00000009;
@@ -211,22 +211,22 @@ ul.panel {
 	padding-left: 20px;
 }
 
-div.leftpanel,
-div.rightpanel {
+.leftpanel,
+.rightpanel {
     padding: 2.5rem 1.5rem;
     background: #fff1;
 }
 
-div.leftpanel {
+.leftpanel {
     border-left: 1px solid #0002;
 }
 
-div.rightpanel {
+.rightpanel {
     border-right: 1px solid #0002;
 }
 
-div.leftpanel > h3,
-div.rightpanel > h3 {
+.leftpanel > h3,
+.rightpanel > h3 {
     text-transform: uppercase;
 }
 
@@ -472,4 +472,18 @@ a:hover {
 
 kbd {
     font-size: 12pt;
+}
+
+.skip-link {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translateY(-100%);
+    padding: 0.75rem;
+    background: white;
+    z-index: 1;
+}
+
+.skip-link:focus {
+    transform: none;
 }
