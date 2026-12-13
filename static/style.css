@@ -31,6 +31,10 @@ body::before {
 
 header {
     grid-area: brand;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
     padding: 2rem var(--gutter);
 }
 
@@ -464,7 +468,20 @@ img {
 }
 img.flag { vertical-align: -3px; }
 img.glyph { vertical-align: middle; }
-img.logo { vertical-align: -20px; }
+img.logo { display: block; }
+
+@media (max-width: 48rem) {
+    header {
+        flex-direction: column;
+        justify-content: center;
+        padding-block: 1rem;
+        text-align: center;
+        font-size: 1rem;
+    }
+
+    header a { max-width: 100%; }
+    img.logo { width: min(15rem, 100%); }
+}
 
 ul.image-list {
     list-style: none;
