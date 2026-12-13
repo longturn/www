@@ -2,10 +2,15 @@
 
 {% block title %}players{% endblock %}
 {% block content %}
-<h1>players</h2>
+<h1>players</h1>
+<div class="table-scroll" role="region" aria-label="Players" tabindex="0">
 <table class="longturn" width=100%>
+<thead>
+<tr>
 <th width=20>#</th>
 <th><a href="{% url 'players' "username" %}">nick</a></th>
+</tr>
+</thead>
 {% for p in players %}
 <tr class="{% cycle row0 row1 %}">
 <td>{{ forloop.counter }}</td>
@@ -13,4 +18,5 @@
 </tr>
 {% endfor %}
 </table>
+</div>
 {% endblock %}

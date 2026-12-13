@@ -10,7 +10,8 @@
 
 	{% if joineds %}
 	<h2>games</h2>
-	<table class="longturn" width=100%>
+	<div class="table-scroll" role="region" aria-label="Games" tabindex="0">
+<table class="longturn" width=100%>
         <th></th>
 	<th>game</th>
 	<th>ruler of</th>
@@ -36,6 +37,7 @@
 	</tr>
 	{% endfor %}
 	</table>
+</div>
     {% endif %}
 
 	<p>

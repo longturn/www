@@ -7,11 +7,16 @@
 
 {% if joineds %}
 <h2>my games</h2>
+<div class="table-scroll" role="region" aria-label="My games" tabindex="0">
 <table class="longturn" width=100%>
+<thead>
+<tr>
 <th>game</th>
 <th>my nation</th>
 <th width=100>started</th>
 <th width=100>ended</th>
+</tr>
+</thead>
 {% for j in joineds %}
 <tr class="{% cycle row0 row1 %}">
 <td><a class="menu" href="{% url 'game' j.game.name %}">{{ j.game.name }}</a></td>
@@ -21,6 +26,7 @@
 </tr>
 {% endfor %}
 </table>
+</div>
 {% endif %}
 
 
