@@ -201,6 +201,12 @@ body {
     background: #00000009;
 }
 
+.rightpanel iframe {
+    display: block;
+    margin: 2rem auto 1rem;
+    border: 0;
+}
+
 ul.games {
     list-style: none;
     margin: 1.2rem 0;
@@ -585,4 +591,21 @@ kbd {
 
 .skip-link:focus {
     transform: none;
+}
+
+@media (max-width: 48rem) {
+    ul.games > li {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0 0.5rem;
+        padding-block: 0.25rem;
+    }
+
+    ul.games a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
 }
