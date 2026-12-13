@@ -5,7 +5,10 @@
 <h1>All games</h1>
 Dates of older games might be inaccurate, as they were recovered from filesystem creation-time of saves.
 
+<div class="table-scroll" role="region" aria-label="All games" tabindex="0">
 <table class="longturn" width=100%>
+<thead>
+<tr>
 <th>name</th>
 <th>mode</th>
 <th>ver.</th>
@@ -15,6 +18,8 @@ Dates of older games might be inaccurate, as they were recovered from filesystem
 <th>created</th>
 <th>started</th>
 <th>ended</th>
+</tr>
+</thead>
 {% for g in games %}
 <tr class="{% cycle row0 row1 %}">
 <td><a href="{% url 'game' g.name %}">{{ g.name }}</a></td>
@@ -29,4 +34,5 @@ Dates of older games might be inaccurate, as they were recovered from filesystem
 </tr>
 {% endfor %}
 </table>
+</div>
 {% endblock %}

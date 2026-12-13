@@ -4,10 +4,12 @@
 {% block title %}Nations{% endblock %}
 {% block content %}
 <h1>Freeciv 2.6 Nations</h1>
+<div class="table-scroll" role="region" aria-label="Nations" tabindex="0">
 <table class="longturn" width="100%">
 {% for nation,flag in flags.items|sort %}
 {% cycle '<tr>' '' '' '<tr>' '' ''  %}
 	<td width="25%"><div><img class="flag" src="{{ STATIC_URL }}/flags/{{ flag }}.png"> <span>{{ nation }}</span></div></td>
 {% endfor %}
 </table>
+</div>
 {% endblock %}

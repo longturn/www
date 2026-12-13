@@ -176,7 +176,10 @@
 {% if not old %}
 
 <h2>players</h2>
+<div class="table-scroll" role="region" aria-label="Players" tabindex="0">
 <table class="longturn" width=100%>
+<thead>
+<tr>
 <th>#</th>
 <th>player</th>
 {% if game.mode == 'team game' %}
@@ -194,6 +197,8 @@
 {% if game.has_ended and game.winners.count > 0 %}
 <th>winner</th>
 {% endif %}
+</tr>
+</thead>
 {% for p in joineds %}
 <tr class="{% cycle row0 row1 %}">
 	<td>{{ forloop.counter }}</td>
@@ -216,6 +221,7 @@
 </tr>
 {% endfor %}
 </table>
+</div>
 <a href="./players.serv">Get players setup file for the server</a>
 
 {% if not game.has_ended %}
@@ -318,11 +324,16 @@ log in to delegate
 {% endif %}
 {% else %}
 <h2>players</h2>
+<div class="table-scroll" role="region" aria-label="Players" tabindex="0">
 <table class="longturn" width=100%>
+<thead>
+<tr>
 <th width=20>#</th>
 <th>player</th>
 <th width=50>winner</th>
 <th width=50>idler</th>
+</tr>
+</thead>
 {% for p in joineds %}
 <tr class="{% cycle row0 row1 %}">
 	<td>{{ forloop.counter }}</td>
@@ -332,6 +343,7 @@ log in to delegate
 </tr>
 {% endfor %}
 </table>
+</div>
 {% endif %}
 
 {% endblock %}

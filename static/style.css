@@ -609,3 +609,27 @@ kbd {
         min-height: 44px;
     }
 }
+
+.table-scroll, pre {
+    overflow-x: auto;
+}
+
+.table-scroll table {
+    overflow-wrap: normal;
+}
+
+.table-scroll td {
+    padding: 0.25rem 0.4rem;
+}
+
+@media (max-width: 48rem) {
+    .table-scroll {
+        font-size: 1rem;
+    }
+
+    .table-scroll td a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+}
