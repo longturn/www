@@ -29,7 +29,7 @@
 	{% else %}
 	<td><img class="flag" src="{{ 'random'|flag_url }}"> forgotten</td>
 	{% endif %}
-	<td><center><img width="16" height="16" src="{{ STATIC_URL }}/{{ j.confirmed | yesno:"good,bad" }}.png"></center></td>
+	<td><div class="form-actions"><img width="16" height="16" src="{{ STATIC_URL }}/{{ j.confirmed | yesno:"good,bad" }}.png"></div></td>
 	<td><center><img width="16" height="16" src="{{ STATIC_URL }}/{{ j.is_idler | yesno:"good,bad" }}.png"></center></td>
 	<td><center><img width=16 height=16 {% if j.game.ranking %}src="{{ STATIC_URL }}/good.png"{% else %}src="{{ STATIC_URL }}/bad.png"{% endif %}></center></td>
 	<td>{{ j.game.date_started|date:"d.m.Y" }}</td>
@@ -48,21 +48,16 @@
 	{% endif %}
 	</p>
 	{% if player.profile.info %}
-	<p>
-	<fieldset style="width: 450">
+	<fieldset class="account-form">
 	<legend>info</legend>
 	<p style="white-space: pre-wrap">{{ player.profile.info }}</p>
 	</fieldset>
-	</p>
 	{% endif %}
-	<p>
 	{% if player.email %}
-	<fieldset style="width: 450">
+	<fieldset class="account-form">
 	<legend>contact</legend>
 	<form action="" method="post">{% csrf_token %}
-	<table>
-	{{ form.as_table }}
-	</table>
+	{{ form.as_p }}
 	<center>
 	<input class="button" type="submit" value="send">
 	</center>
@@ -71,6 +66,5 @@
 	{% else %}
 	This user has not supplied an email address.
 	{% endif %}
-	</p>
 {% endif %}
 {% endblock %}

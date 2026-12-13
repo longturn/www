@@ -651,3 +651,15 @@ input:not([type="submit"]):not([type="checkbox"]):not([type="radio"]), textarea 
     margin-top: 0.25rem;
     font-size: 0.9em;
 }
+
+.account-form {
+    margin: 1rem 0;
+    width: 36rem;
+}
+
+.login-form { width: 22rem; }
+
+.error, .errorlist {
+    color: #761b0d;
+    font-weight: bold;
+}

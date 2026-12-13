@@ -30,17 +30,13 @@
 {% endif %}
 
 
-<p>
-<fieldset style="width: 500">
+<fieldset class="account-form">
 <legend>profile</legend>
 <form action="" method="post">{% csrf_token %}
-	<table>
-	{{ form.as_table }}
-	</table>
-	<center>
+	{{ form.as_p }}
+	<div class="form-actions">
 	<input class="button" type="submit" name="profile" value="Save changes">
-	</center>
+	</div>
 </form>
 </fieldset>
-</p>
 {% endblock %}
