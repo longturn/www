@@ -1,6 +1,6 @@
 :root {
     --accent: #ec9b44;
-    --link: #224400;
+    --link: #162f00;
     --table: #ccbb88;
     --table-heading: #998855;
     --row: #bbaa77;
@@ -250,6 +250,8 @@ table.longturn th {
 	background-color: var(--table-heading);
 	color: black;
 }
+
+table.longturn th a { color: #0c2100; }
 
 table.longturn td {
 	background-color: var(--row);
@@ -608,8 +610,36 @@ kbd {
     overflow-x: auto;
 }
 
+/* Local gradients mask the edge shadows at the start and end of a scroll. */
+.table-scroll {
+    --edge: var(--table);
+    background:
+        linear-gradient(to right, var(--edge) 50%, transparent) left / 2rem 100% local,
+        linear-gradient(to left, var(--edge) 50%, transparent) right / 2rem 100% local,
+        linear-gradient(to right, #432e15a6, transparent) left / 0.6rem 100% scroll,
+        linear-gradient(to left, #432e15a6, transparent) right / 0.6rem 100% scroll;
+    background-repeat: no-repeat;
+    background-color: var(--edge);
+    padding-inline: 0.5rem;
+}
+
+.pin-first tr > :first-child,
+.pin-second tr > :nth-child(2) {
+    position: sticky;
+    left: 0.5rem;
+    z-index: 1;
+    min-width: 5.5rem;
+    max-width: 9rem;
+    overflow-wrap: anywhere;
+    box-shadow: 2px 0 var(--table);
+}
+
 .table-scroll table {
     overflow-wrap: normal;
+}
+
+.table-scroll table.longturn {
+    width: 100%;
 }
 
 .table-scroll td {
