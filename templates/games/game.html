@@ -73,7 +73,8 @@
             {% endif %}
         </ul>
     </details>
-{% elif not old and not game.has_ended and game.open %}
+{% endif %}
+{% if not old and not game.has_ended and game.open and not hasjoined %}
     {% if user.is_authenticated %}
         <a class="button" href="#participation">Sign up</a>
     {% else %}
@@ -218,7 +219,7 @@
 
 {% if not game.has_ended %}
 <div id="participation" tabindex="-1">
-  {% if user.is_authenticated and hasjoined and game.open%}
+  {% if user.is_authenticated and hasjoined and game.open %}
     {% if not game.has_started %}
     <div class="participation-forms">
       <fieldset>
@@ -269,7 +270,7 @@
         <legend>sign up</legend>
         <form action="" method="post">{% csrf_token %}
           {{ form.as_p }}
-          <div class="form-actions"><input class="button" type="submit" name="signin" value="sign in"></div>
+          <div class="form-actions"><input class="button" type="submit" name="signin" value="Sign up"></div>
         </form>
         </fieldset>
       {% else %}
