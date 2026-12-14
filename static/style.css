@@ -180,14 +180,14 @@ body {
 
     .menu-groups {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
         padding: var(--gutter);
-        gap: 1rem;
+        gap: 1rem 0.75rem;
         background: #171410;
         color: white;
     }
 
-    .menu-groups ul {
+    .menu-groups ul.panel {
         padding: 0;
         margin: 0;
         list-style: none;

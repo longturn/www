@@ -1,0 +1,19 @@
+<div>
+    <h3>Account</h3>
+    <ul class="panel">
+        {% if user.is_authenticated %}
+            {% if not compact %}
+                <li><a class="menu" href="{% url 'myprofile' %}">{{ user }}'s profile</a></li>
+            {% endif %}
+            <li><a class="menu" href="{% url 'logout' %}">Log out</a></li>
+        {% else %}
+            {% if not compact %}
+                <li><a class="menu" href="{% url 'login' %}">Log in</a></li>
+            {% endif %}
+            <li><a class="menu" href="{% url 'register' %}">Register</a></li>
+        {% endif %}
+        {% if user.is_staff %}
+            <li><a class="menu" href="{% url 'admin:index' %}">Admin site</a></li>
+        {% endif %}
+    </ul>
+</div>
