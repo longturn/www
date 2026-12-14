@@ -1,23 +1,24 @@
+{% load temps %}
 <header>
     <a href="{% url 'hello' %}"><img class="logo" src="{{ STATIC_URL }}/logo.png" alt="LONGTURN"/></a>
     <span>Playing Freeciv, one turn per day</span>
 </header>
 <nav class="topmenu" aria-label="Quick links">
     <ul>
-        <li><a class="menu" href="{% url 'hello' %}">Home</a></li>
-        <li><a class="menu" href="{% url 'game_list' %}">Games</a></li>
+        <li>{% menu_link 'hello' 'Home' %}</li>
+        <li>{% menu_link 'game_list' 'Games' %}</li>
         <li class="account">
             {% if user.is_authenticated %}
-                <a class="menu" href="{% url 'myprofile' %}">My profile</a>
+                {% menu_link 'myprofile' 'My profile' %}
             {% else %}
-                <a class="menu" href="{% url 'login' %}">Log in</a>
+                {% menu_link 'login' 'Log in' %}
             {% endif %}
         </li>
-        <li class="wide"><a class="menu" href="{% url 'screenshots' %}">Maps</a></li>
-        <li class="wide"><a class="menu" href="{% url 'rules' %}">Rules</a></li>
+        <li class="wide">{% menu_link 'screenshots' 'Maps' %}</li>
+        <li class="wide">{% menu_link 'rules' 'Rules' %}</li>
         <li class="wide"><a class="menu" href="https://discord.gg/98krqGm" target="_blank" rel="noopener noreferrer">Discord</a></li>
         <li class="wide"><a class="menu" href="https://forum.longturn.net" target="_blank" rel="noopener noreferrer">Forum</a></li>
-        <li class="wide"><a class="menu" href="{% url 'contact' %}">Contact</a></li>
+        <li class="wide">{% menu_link 'contact' 'Contact' %}</li>
         <li class="wide"><a class="menu" href="https://github.com/longturn" target="_blank" rel="noopener noreferrer">Github</a></li>
         <li class="wide"><a class="menu" href="https://longturn.readthedocs.io/en/latest/index.html" target="_blank" rel="noopener noreferrer">Docs</a></li>
     </ul>

@@ -1,19 +1,20 @@
+{% load temps %}
 <div>
     <h3>Account</h3>
     <ul class="panel">
         {% if user.is_authenticated %}
             {% if not compact %}
-                <li><a class="menu" href="{% url 'myprofile' %}">{{ user }}'s profile</a></li>
+                <li>{% menu_link 'myprofile' user.username|add:"'s profile" %}</li>
             {% endif %}
-            <li><a class="menu" href="{% url 'logout' %}">Log out</a></li>
+            <li>{% menu_link 'logout' 'Log out' %}</li>
         {% else %}
             {% if not compact %}
-                <li><a class="menu" href="{% url 'login' %}">Log in</a></li>
+                <li>{% menu_link 'login' 'Log in' %}</li>
             {% endif %}
-            <li><a class="menu" href="{% url 'register' %}">Register</a></li>
+            <li>{% menu_link 'register' 'Register' %}</li>
         {% endif %}
         {% if user.is_staff %}
-            <li><a class="menu" href="{% url 'admin:index' %}">Admin site</a></li>
+            <li>{% menu_link 'admin:index' 'Admin site' %}</li>
         {% endif %}
     </ul>
 </div>
