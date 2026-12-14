@@ -222,12 +222,19 @@
     {% if not game.has_started %}
     <div class="participation-forms">
       <fieldset>
-      <legend>sign up</legend>
-      <form action="" method="post">{% csrf_token %}
-        {{ form.as_p }}
-        <div class="form-actions"><input class="button" type="submit" name="signin" value="modify">
-        <input class="button" type="submit" name="signout" value="sign out"></div>
-      </form>
+        <legend>Sign up</legend>
+        <form method="post" id="modify-signup">
+          {% csrf_token %}
+          {{ form.as_p }}
+        </form>
+        <div class="form-actions">
+          <input class="button" type="submit" form="modify-signup" name="signin" value="Modify">
+          <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="nation" value="{{ nation }}">
+            <input class="button" type="submit" name="signout" value="Sign out">
+          </form>
+        </div>
       </fieldset>
       {% if startin >= 0 %}
         <fieldset>
