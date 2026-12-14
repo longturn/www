@@ -708,6 +708,18 @@ input:not([type="submit"]):not([type="checkbox"]):not([type="radio"]), textarea 
     font-weight: bold;
 }
 
+figure.chart {
+    box-sizing: border-box;
+    padding: var(--gutter);
+    background-color: rgba(170, 153, 102, .2);
+    border: 1px solid var(--field-border);
+}
+
+.chart figcaption {
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
 .chart {
     margin: 1rem 0;
     width: 100%;

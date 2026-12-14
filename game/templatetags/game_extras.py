@@ -1,8 +1,29 @@
-from django.template import Library
 from django.conf import settings
+from django.template import Library
+
 register = Library()
 
-def graph(value, arg):
-	return '<fieldset class="chart"><legend>%s</legend><img loading="lazy" alt="" src="%s/plots/%s/%s.svg"></fieldset>' % (value, settings.MEDIA_URL, arg, value)
+# Plot filenames and the corresponding global statistics in plots/gendat.pl.
+CHARTS = (
+    ('population', 'Population', 'population'),
+    ('cities', 'Cities', 'cities'),
+    ('production', 'Production', 'production'),
+    ('trade', 'Trade', 'trade'),
+    ('units', 'Units', 'units'),
+    ('kills', 'Units killed', 'units_killed'),
+    ('pollution', 'Pollution', 'pollution'),
+)
 
-register.filter('graph', graph)
+
+@register.inclusion_tag('games/charts.html')
+def game_charts(game_name, statistics):
+    latest = max(statistics, key=lambda row: row.turn)
+    return {
+        'base_url': '{}/plots/{}'.format(settings.MEDIA_URL.rstrip('/'), game_name),
+        'game_name': game_name,
+        'turn': latest.turn,
+        'charts': [
+            (filename, label, getattr(latest, field))
+            for filename, label, field in CHARTS
+        ],
+    }
