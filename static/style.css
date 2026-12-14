@@ -550,6 +550,14 @@ ul.image-list {
     padding: 0;
 }
 
+/* Map files have different proportions. Keep the entire map in its preview. */
+.image-list img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+    background: #4433000d;
+}
+
 .image-list img, .chart img {
     display: block;
     height: auto;
