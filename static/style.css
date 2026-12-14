@@ -12,6 +12,7 @@
 /* Layout */
 body {
     display: grid;
+    background-image: url("/static/background.png");
     font-family: "Times New Roman", 'Times', "serif";
     font-size: 14pt;
     grid-template-columns: auto minmax(12rem, 15rem) minmax(0, 50rem) minmax(12rem, 15rem) auto;
@@ -87,7 +88,7 @@ header, nav, main, aside {
     :root { --gutter: 0.75rem; }
 }
 
-/* Styling */
+/* Header */
 header {
     background-color: #0006;
     color: var(--accent);
@@ -98,6 +99,33 @@ header {
 
 body {
 	background-image: url("/static/background.png");
+}
+@media (max-width: 48rem) {
+    header {
+        flex-direction: column;
+        justify-content: center;
+        padding-block: 1rem;
+        text-align: center;
+        font-size: 1rem;
+    }
+
+    header a { width: min(15rem, 100%); }
+    img.logo { width: 100%; }
+}
+
+/* Navigation */
+.skip-link {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translateY(-100%);
+    padding: 0.75rem;
+    background: white;
+    z-index: 1;
+}
+
+.skip-link:focus {
+    transform: none;
 }
 
 .topmenu {
@@ -200,6 +228,7 @@ body {
     background: #00000009;
 }
 
+/* Active games */
 ul.games {
     list-style: none;
     margin: 1.2rem 0;
@@ -211,6 +240,7 @@ ul.games > li {
     padding: 0.5rem 1rem;
     border: 1pt solid gray;
     border-bottom: none;
+    background-color: #f0eded4a;
 }
 
 ul.games > li:first-child {
@@ -222,10 +252,6 @@ ul.games > li:last-child {
     border-radius: 0 0 0.5rem 0.5rem;
 }
 
-ul.games > li {
-    background-color: #f0eded4a;
-}
-
 ul.games > li.open {
     background-color: white;
 }
@@ -234,7 +260,24 @@ ul.games a.game {
     display: block;
     font-weight: bold;
 }
+@media (max-width: 48rem) {
+    ul.games > li {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0 0.5rem;
+        padding-block: 0.25rem;
+    }
 
+    .rightpanel ul.games > li > a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+}
+
+/* Tables */
 th {
 	padding: 0.2em 0.5ex 0.2em 0.5ex;
 }
@@ -267,7 +310,6 @@ tr.row1 td {
 	color: black;
 }
 
-
 table.comps {
 	padding: 0.0em 0ex 0.0em 0ex;
 	background-color: var(--table-heading);
@@ -292,6 +334,57 @@ td.cat {
 td.val {
 	padding: 0.0em 1ex 0.0em 1ex;
 	text-align: left;
+}
+
+.table-scroll, pre {
+    overflow-x: auto;
+}
+
+/* The end padding lets the last column scroll completely past the fade. */
+.table-scroll {
+    padding-right: 0.875rem;
+    --edge-fade: linear-gradient(to right, black calc(100% - 0.875rem), transparent);
+    -webkit-mask-image: var(--edge-fade);
+    mask-image: var(--edge-fade);
+}
+
+.pin-first, .pin-second {
+    scroll-padding-left: 10rem;
+}
+
+.pin-first tr > :first-child,
+.pin-second tr > :nth-child(2) {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 6.5rem;
+    max-width: 9rem;
+    overflow-wrap: anywhere;
+    box-shadow: 2px 0 var(--table);
+}
+
+.table-scroll table {
+    overflow-wrap: normal;
+}
+
+.table-scroll table.longturn {
+    width: 100%;
+}
+
+.table-scroll td {
+    padding: 0.25rem 0.4rem;
+}
+
+@media (max-width: 48rem) {
+    .table-scroll {
+        font-size: 1rem;
+    }
+
+    .table-scroll td a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
 }
 
 ul.panel {
@@ -335,6 +428,7 @@ p {
     line-height: 1.5;
 }
 
+/* Game details and participation */
 .frame-box {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
@@ -432,6 +526,7 @@ p {
     margin: 0 0 1rem;
 }
 
+/* Forms */
 fieldset {
 	background-color: rgba(170, 153, 102, .2);
 	border: 1px solid var(--field-border);
@@ -457,7 +552,6 @@ hr {
 	overflow-y: hidden
 }
 
-
 select {
 	background-color: var(--row);
 	border: 1px solid var(--field-border);
@@ -471,198 +565,7 @@ textarea {
 input {
     background-color: #E6DCB4;
 	border: 1px solid var(--field-border);
-    font-size: inherit;
     padding: 0.25rem;
-}
-
-/* Used for big "join here" buttons */
-p.button {
-    text-align: center;
-}
-
-/* "Join here" */
-a.button {
-    background-color: white;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid gray;
-    border-radius: 0.5rem;
-    padding: 0.5rem 1rem;
-    text-decoration: none;
-}
-
-a.button:hover {
-    background-color: #eee;
-}
-
-a.button.discord {
-    /* Official Discord colors */
-    background-color: #7289DA;
-    background-image: url("/static/nonfree/discord-logo.svg");
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: 10rem;
-    border-bottom: 1px solid #23272A;
-    border-right: 1px solid #23272A;
-    color: transparent;
-    display: inline-block;
-    font-size: 0;
-    height: 5rem;
-    width: 12rem;
-}
-
-a.button.discord:hover {
-    /* Official Discord color */
-    background-color: #99AAB5;
-}
-
-input.button {
-	background-color: var(--row-alt);
-}
-input.button:hover { background-color: var(--row); }
-
-img {
-    max-width: 100%;
-}
-img.flag { vertical-align: -3px; }
-img.glyph { vertical-align: middle; }
-img.logo { display: block; }
-
-@media (max-width: 48rem) {
-    header {
-        flex-direction: column;
-        justify-content: center;
-        padding-block: 1rem;
-        text-align: center;
-        font-size: 1rem;
-    }
-
-    header a { width: min(15rem, 100%); }
-    img.logo { width: 100%; }
-}
-
-ul.image-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-    gap: 0.75rem;
-    list-style: none;
-    padding: 0;
-}
-
-/* Map files have different proportions. Keep the entire map in its preview. */
-.image-list img {
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    object-fit: contain;
-    background: #4433000d;
-}
-
-.image-list img, .chart img {
-    display: block;
-    height: auto;
-    margin-inline: auto;
-}
-
-a { text-decoration: underline; }
-a.menu { text-decoration: none; }
-a.menu[aria-current="page"] {
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
-    text-decoration-thickness: 2px;
-}
-a:link { color: var(--link); }
-a:visited { color: var(--link); }
-a:active { color: black; }
-a:hover {
-	text-decoration: underline;
-	color: black;
-}
-
-kbd {
-    font-size: 12pt;
-}
-
-.skip-link {
-    position: absolute;
-    top: 0;
-    left: 0;
-    transform: translateY(-100%);
-    padding: 0.75rem;
-    background: white;
-    z-index: 1;
-}
-
-.skip-link:focus {
-    transform: none;
-}
-
-@media (max-width: 48rem) {
-    ul.games > li {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0 0.5rem;
-        padding-block: 0.25rem;
-    }
-
-    .rightpanel ul.games > li > a {
-        display: inline-flex;
-        align-items: center;
-        min-height: 44px;
-    }
-}
-
-.table-scroll, pre {
-    overflow-x: auto;
-}
-
-/* The end padding lets the last column scroll completely past the fade. */
-.table-scroll {
-    padding-right: 0.875rem;
-    --edge-fade: linear-gradient(to right, black calc(100% - 0.875rem), transparent);
-    -webkit-mask-image: var(--edge-fade);
-    mask-image: var(--edge-fade);
-}
-
-.pin-first, .pin-second {
-    scroll-padding-left: 10rem;
-}
-
-.pin-first tr > :first-child,
-.pin-second tr > :nth-child(2) {
-    position: sticky;
-    left: 0;
-    z-index: 1;
-    min-width: 6.5rem;
-    max-width: 9rem;
-    overflow-wrap: anywhere;
-    box-shadow: 2px 0 var(--table);
-}
-
-.table-scroll table {
-    overflow-wrap: normal;
-}
-
-.table-scroll table.longturn {
-    width: 100%;
-}
-
-.table-scroll td {
-    padding: 0.25rem 0.4rem;
-}
-
-@media (max-width: 48rem) {
-    .table-scroll {
-        font-size: 1rem;
-    }
-
-    .table-scroll td a {
-        display: inline-flex;
-        align-items: center;
-        min-height: 44px;
-    }
 }
 
 input, select, textarea, a.button {
@@ -715,6 +618,82 @@ input:not([type="submit"]):not([type="checkbox"]):not([type="radio"]), textarea 
     font-weight: bold;
 }
 
+/* Used for big "join here" buttons */
+p.button {
+    text-align: center;
+}
+
+/* "Join here" */
+a.button {
+    background-color: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid gray;
+    border-radius: 0.5rem;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+}
+
+a.button:hover {
+    background-color: #eee;
+}
+
+a.button.discord {
+    /* Official Discord colors */
+    background-color: #7289DA;
+    background-image: url("/static/nonfree/discord-logo.svg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 10rem;
+    border-bottom: 1px solid #23272A;
+    border-right: 1px solid #23272A;
+    color: transparent;
+    display: inline-block;
+    font-size: 0;
+    height: 5rem;
+    width: 12rem;
+}
+
+a.button.discord:hover {
+    /* Official Discord color */
+    background-color: #99AAB5;
+}
+
+input.button {
+	background-color: var(--row-alt);
+}
+input.button:hover { background-color: var(--row); }
+
+/* Images and charts */
+img {
+    max-width: 100%;
+}
+img.flag { vertical-align: -3px; }
+img.glyph { vertical-align: middle; }
+img.logo { display: block; }
+
+ul.image-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 0.75rem;
+    list-style: none;
+    padding: 0;
+}
+
+/* Map files have different proportions. Keep the entire map in its preview. */
+.image-list img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+    background: #4433000d;
+}
+
+.image-list img, .chart img {
+    display: block;
+    height: auto;
+    margin-inline: auto;
+}
 figure.chart {
     box-sizing: border-box;
     padding: var(--gutter);
@@ -730,6 +709,26 @@ figure.chart {
 .chart {
     margin: 1rem 0;
     width: 100%;
+}
+
+/* Links and focus */
+a { text-decoration: underline; }
+a.menu { text-decoration: none; }
+a.menu[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    text-decoration-thickness: 2px;
+}
+a:link { color: var(--link); }
+a:visited { color: var(--link); }
+a:active { color: black; }
+a:hover {
+	text-decoration: underline;
+	color: black;
+}
+
+kbd {
+    font-size: 12pt;
 }
 
 :focus-visible {
