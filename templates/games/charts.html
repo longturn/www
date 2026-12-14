@@ -1,0 +1,7 @@
+{% for filename, label, value in charts %}
+<figure class="chart">
+    <figcaption>{{ label }} &middot; Turn {{ turn }} &middot; {{ value }}</figcaption>
+    <img loading="lazy" width="650" height="300"
+         src="{{ base_url }}/{{ filename }}.svg" alt="{{ label }} by turn in {{ game_name }}">
+</figure>
+{% endfor %}

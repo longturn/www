@@ -296,15 +296,7 @@ log in to delegate
 {% endif %}
 
 {% if serv %}
-{% autoescape off %}
-{{ "population"|graph:game.name }}
-{{ "cities"|graph:game.name }}
-{{ "production"|graph:game.name }}
-{{ "trade"|graph:game.name }}
-{{ "units"|graph:game.name }}
-{{ "kills"|graph:game.name }}
-{{ "pollution"|graph:game.name }}
-{% endautoescape %}
+    {% game_charts game.name serv %}
 {% endif %}
 {% else %}
 <h2>players</h2>
