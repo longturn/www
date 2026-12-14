@@ -2,6 +2,8 @@ from collections import OrderedDict
 from bs4 import BeautifulSoup, Comment
 from django.template import Library
 from django.conf import settings
+from django.urls import reverse
+from django.utils.html import format_html
 from longturn import nations
 register = Library()
 
@@ -50,3 +52,12 @@ def shorten(value):
 	if len(value) > 7:
 		value = value[:7] + "..."
 	return value;
+
+
+@register.simple_tag(takes_context=True)
+def menu_link(context, view_name, label):
+    url = reverse(view_name)
+    request = getattr(context, 'request', None)
+    if request and request.path == url:
+        return format_html('<a class="menu" href="{}" aria-current="page">{}</a>', url, label)
+    return format_html('<a class="menu" href="{}">{}</a>', url, label)
