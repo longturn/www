@@ -219,79 +219,79 @@
 
 {% if not game.has_ended %}
 <div id="participation" tabindex="-1">
-  {% if user.is_authenticated and hasjoined and game.open %}
-    {% if not game.has_started %}
-    <div class="participation-forms">
-      <fieldset>
-        <legend>Sign up</legend>
-        <form method="post" id="modify-signup">
-          {% csrf_token %}
-          {{ form.as_p }}
-        </form>
-        <div class="form-actions">
-          <input class="button" type="submit" form="modify-signup" name="signin" value="Modify">
-          <form method="post">
-            {% csrf_token %}
-            <input type="hidden" name="nation" value="{{ nation }}">
-            <input class="button" type="submit" name="signout" value="Sign out">
-          </form>
-        </div>
-      </fieldset>
-      {% if startin >= 0 %}
-        <fieldset>
-        <legend>confirm</legend>
-        {% if startin > game.confirm_period %}
-          You will be able to confirm your participation no sooner than
-          {{ game.confirm_period }} days before the start of the game. Don't
-          worry &mdash; a message will be posted on Discord and email
-          notifications will be sent. A message will also be posted on the
-          forum.
-        {% else %}
-          {% if hasjoined.confirmed %}
-            You have confirmed your participation in {{ game }}. If you have changed
-            your mind - sign out.
-          {% else %}
-            <form action="" method="post">{% csrf_token %}
-            Yes, I want to participate in {{ game }} and will not become an idler.
-            <div class="form-actions"><input class="button" type="submit" name="confirm" value="confirm"></div>
-            </form>
-          {% endif %}
-        {% endif %}
-        </fieldset>
-      {% endif %}
-    </div>
-    {% endif %}
-  {% else %}
     {% if not game.open %}
-      | signups for this game are closed.
-    {% else %}
-      {% if user.is_authenticated %}
+        <p>Signups for this game are closed.</p>
+    {% elif not user.is_authenticated %}
+        <p>Log in to sign up.</p>
+    {% elif not hasjoined %}
         <fieldset>
-        <legend>sign up</legend>
-        <form action="" method="post">{% csrf_token %}
-          {{ form.as_p }}
-          <div class="form-actions"><input class="button" type="submit" name="signin" value="Sign up"></div>
-        </form>
+            <legend>Sign up</legend>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <div class="form-actions">
+                    <input class="button" type="submit" name="signin" value="Sign up">
+                </div>
+            </form>
         </fieldset>
-      {% else %}
-        | log in to sign up.
-      {% endif %}
+    {% elif not game.has_started %}
+        <div class="participation-forms">
+            <fieldset>
+                <legend>Sign up</legend>
+                <form method="post" id="modify-signup">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                </form>
+                <div class="form-actions">
+                    <input class="button" type="submit" form="modify-signup" name="signin" value="Modify">
+                    <form method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="nation" value="{{ nation }}">
+                        <input class="button" type="submit" name="signout" value="Sign out">
+                    </form>
+                </div>
+            </fieldset>
+            {% if startin >= 0 %}
+                <fieldset>
+                    <legend>Confirm</legend>
+                    {% if startin > game.confirm_period %}
+                        <p>You can confirm your participation starting
+                        {{ game.confirm_period }} day{{ game.confirm_period|pluralize }} before the game starts.
+                        We will send email notifications and post reminders on Discord and the forum.</p>
+                    {% elif hasjoined.confirmed %}
+                        <p>You have confirmed your participation in {{ game }}.
+                        If you change your mind, sign out.</p>
+                    {% else %}
+                        <form method="post">
+                            {% csrf_token %}
+                            <p>Yes, I want to participate in {{ game }} and will not become an idler.</p>
+                            <div class="form-actions">
+                                <input class="button" type="submit" name="confirm" value="Confirm">
+                            </div>
+                        </form>
+                    {% endif %}
+                </fieldset>
+            {% endif %}
+        </div>
     {% endif %}
-  {% endif %}
-{% if user.is_authenticated and hasjoined %}
-<fieldset>
-<legend>delegate</legend>
-<form action="" method="post">{% csrf_token %}
-        {{ delegateform.as_p }}
-	<div class="form-actions"><input class="button" type="submit" name="delegate" value="delegate">
-	<input class="button" type="submit" name="nodelegate" value="end delegation"></div>
-</form>
-</fieldset>
-{% elif user.is_authenticated %}
-you didn't sign up for this game (or didn't confirm)
-{% else %}
-log in to delegate
-{% endif %}
+
+    {% if user.is_authenticated and hasjoined %}
+        <fieldset>
+            <legend>Delegate</legend>
+            <form method="post">
+                {% csrf_token %}
+                {{ delegateform.as_p }}
+                <div class="form-actions">
+                    <input class="button" type="submit" name="delegate" value="Delegate">
+                    <input class="button" type="submit" name="nodelegate" value="End delegation">
+                </div>
+            </form>
+        </fieldset>
+    {% elif user.is_authenticated %}
+        <p>You didn't sign up for this game (or didn't confirm).</p>
+    {% else %}
+        <p>Log in to delegate.</p>
+    {% endif %}
 </div>
 {% endif %}
 
